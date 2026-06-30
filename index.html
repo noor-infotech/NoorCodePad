@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="NoorCodePad is a free, mobile-friendly HTML, CSS and JavaScript playground with live preview and share links." />
+  <title>NoorCodePad - Free HTML CSS JS Playground</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="mark" aria-hidden="true">N</div>
+        <div class="title-wrap">
+          <input id="penTitle" class="pen-title" value="Untitled Project" aria-label="Project title" />
+          <div class="subtitle">NoorCodePad by Noor Infotech</div>
+        </div>
+      </div>
+      <nav class="actions" aria-label="Editor actions">
+        <label class="auto-toggle"><input id="autoRun" type="checkbox" checked /> Auto-run</label>
+        <button class="btn ghost" id="shareBtn">Share</button>
+        <button class="btn" id="clearBtn">Clear</button>
+        <button class="btn primary" id="runBtn">Run</button>
+      </nav>
+    </header>
+
+    <div class="mobile-tabs" role="tablist" aria-label="Mobile workspace tabs">
+      <button class="tab active" data-target="html-panel" role="tab">HTML</button>
+      <button class="tab" data-target="css-panel" role="tab">CSS</button>
+      <button class="tab" data-target="js-panel" role="tab">JS</button>
+      <button class="tab" data-target="preview-panel" role="tab">Output</button>
+    </div>
+
+    <main class="workspace">
+      <section class="editors" aria-label="Code editors">
+        <article class="panel html-panel" id="html-panel">
+          <div class="panel-head">
+            <div class="lang"><span class="dot html"></span>HTML</div>
+            <button class="mini" data-copy="htmlCode">Copy</button>
+          </div>
+          <textarea id="htmlCode" spellcheck="false" aria-label="HTML editor"></textarea>
+        </article>
+
+        <article class="panel css-panel" id="css-panel">
+          <div class="panel-head">
+            <div class="lang"><span class="dot css"></span>CSS</div>
+            <button class="mini" data-copy="cssCode">Copy</button>
+          </div>
+          <textarea id="cssCode" spellcheck="false" aria-label="CSS editor"></textarea>
+        </article>
+
+        <article class="panel js-panel" id="js-panel">
+          <div class="panel-head">
+            <div class="lang"><span class="dot js"></span>JavaScript</div>
+            <button class="mini" data-copy="jsCode">Copy</button>
+          </div>
+          <textarea id="jsCode" spellcheck="false" aria-label="JavaScript editor"></textarea>
+        </article>
+      </section>
+
+      <section class="preview-panel" id="preview-panel" aria-label="Live preview">
+        <div class="preview-head">
+          <div class="lang"><span class="dot preview"></span>Output</div>
+          <div class="preview-actions">
+            <button class="mini" id="openBtn">Open Output</button>
+          </div>
+        </div>
+        <iframe id="preview" title="Live output" sandbox="allow-scripts allow-forms allow-modals allow-popups"></iframe>
+      </section>
+    </main>
+
+    <div class="share-modal" id="shareModal" aria-hidden="true">
+      <div class="share-card" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+        <div class="modal-head">
+          <h2 id="shareTitle">Share your code</h2>
+          <button class="icon-btn" id="closeShare" aria-label="Close share dialog">×</button>
+        </div>
+        <p class="share-help">Copy this self-contained link. Anyone opening it will see the same code and live output.</p>
+        <label class="share-label" for="shareUrl">Share link</label>
+        <textarea id="shareUrl" class="share-url" readonly></textarea>
+        <div class="share-actions">
+          <button class="btn primary" id="copyShareBtn">Copy Link</button>
+          <button class="btn" id="openShareBtn">Open Link</button>
+        </div>
+        <p class="share-note">Large projects create long URLs. For short links, you can later connect NoorCodePad to a backend.</p>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
